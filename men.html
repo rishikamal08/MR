@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR | Men's Collection | Essential Tailoring</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Avenir:wght@400;500;700&family=Helvetica+Neue:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Add specific styles for the category layout here (or in style.css) */
+        .category-container {
+            display: flex;
+            max-width: 1200px;
+            margin: var(--spacing-lg) auto;
+            padding: 0 var(--spacing-lg);
+        }
+        .sidebar {
+            width: 250px;
+            padding-right: var(--spacing-lg);
+            border-right: 1px solid var(--color-border);
+        }
+        .product-list-area {
+            flex-grow: 1;
+            padding-left: var(--spacing-lg);
+        }
+        .sidebar h4 {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-sm);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+        }
+        .sidebar a {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--color-secondary);
+        }
+        .product-grid-category {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+        }
+        /* Override header on category pages */
+        .page-header h1 {
+            text-align: left;
+            margin-bottom: 5px;
+            font-size: 2.2rem;
+        }
+        .page-header p {
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">MR</a>
+        <nav class="nav-links">
+            <a href="men.html" class="active">Men</a>
+            <a href="women.html">Women</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+            <a href="about.html">About MR</a>
+        </nav>
+        <div class="nav-icons">
+            <a href="search.html">🔍</a>
+            <a href="account.html">👤</a>
+            <a href="cart.html">🛒 (0)</a>
+        </div>
+    </header>
+
+    <main class="category-container">
+
+        <aside class="sidebar">
+            <h3>Filter & Shop</h3>
+            
+            <h4>Sub-Categories</h4>
+            <a href="men-shirts.html">Shirts (12)</a>
+            <a href="men-trousers.html">Trousers (8)</a>
+            <a href="men-outerwear.html">Outerwear (5)</a>
+            <a href="#">Knitwear (10)</a>
+
+            <h4>Price Range</h4>
+            <p>$50 - $300</p>
+            
+            <h4>Size</h4>
+            <a href="#">XS</a>
+            <a href="#">S</a>
+            <a href="#">M</a>
+            <a href="#">L</a>
+            <a href="#">XL</a>
+            
+        </aside>
+
+        <section class="product-list-area">
+            
+            <header class="page-header">
+                <h1>Men's Essential Tailoring</h1>
+                <p>Curated staples built for longevity and unmatched comfort. (35 Items)</p>
+                <div class="sort-options">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="product-grid-category">
+                
+                <a href="product-detail-1.html" class="product-card">
+                    <img src="product1.jpg" alt="The Crisp White Tee">
+                    <h4>The Crisp White Tee</h4>
+                    <p class="price">$55.00</p>
+                    <div class="rating">★★★★★ (180)</div>
+                </a> 
+
+                <a href="product-detail-2.html" class="product-card">
+                    <img src="product2.jpg" alt="Men's Slim Selvedge Denim">
+                    <h4>Men's Slim Selvedge Denim</h4>
+                    <p class="price">$140.00</p>
+                    <div class="rating">★★★★★ (92)</div>
+                </a> 
+                
+                <a href="product-detail-5.html" class="product-card">
+                    <img src="product5.jpg" alt="Men's Merino V-Neck Sweater">
+                    <h4>Men's Merino V-Neck Sweater</h4>
+                    <p class="price">$110.00</p>
+                    <div class="rating">★★★★☆ (55)</div>
+                </a>
+
+                <a href="product-detail-6.html" class="product-card">
+                    <img src="product6.jpg" alt="Lightweight Chore Jacket">
+                    <h4>Lightweight Chore Jacket</h4>
+                    <p class="price">$195.00</p>
+                    <div class="rating">★★★★☆ (41)</div>
+                </a>
+
+                <a href="product-detail-7.html" class="product-card">
+                    <img src="product7.jpg" alt="Classic Trousers">
+                    <h4>The Classic Wool Trousers</h4>
+                    <p class="price">$150.00</p>
+                    <div class="rating">★★★★☆ (30)</div>
+                </a>
+                
+                <a href="product-detail-8.html" class="product-card">
+                    <img src="product8.jpg" alt="Oxford Button Down">
+                    <h4>Oxford Button-Down Shirt</h4>
+                    <p class="price">$85.00</p>
+                    <div class="rating">★★★★★ (210)</div>
+                </a>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Men's Shop</h4>
+                <a href="men-shirts.html">Shirts</a>
+                <a href="men-trousers.html">Trousers</a>
+                <a href="men-outerwear.html">Outerwear</a>
+            </div>
+            <div class="footer-col">
+                <h4>Women's Shop</h4>
+                <a href="women-dresses.html">Dresses</a>
+                <a href="women-knitwear.html">Knitwear</a>
+                <a href="women-skirts.html">Skirts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Policy</a>
+                <a href="returns.html">Returns & Exchanges</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 MR Clothing Co. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
