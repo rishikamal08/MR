@@ -1,0 +1,547 @@
+/*
+====================================
+MR CLOTHING - COMPLETE STYLESHEET (High-Contrast Black/White)
+====================================
+*/
+
+/* 1. BASE STYLES & RESET */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    /* Define key colors for an inverted, high-contrast look */
+    --color-primary: #fefefe;        /* Off-White/Clean White for letters */
+    --color-secondary: #0a0a0a;      /* Deep Black for main background */
+    --color-accent: #b0b0b0;         /* Light Grey for subtle hover/details */
+    --color-text-light: #909090;     /* Mid Grey for subtle text (e.g., descriptions) */
+    --color-border: #333333;         /* Dark Grey for body dividers/borders */
+
+    /* Typography */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Playfair Display', serif; 
+}
+
+/* Simple Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--color-primary); /* Default text is white */
+    background-color: var(--color-secondary); /* Default background is black */
+    min-width: 320px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary); /* Default link color is white */
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent); /* Hover links turn light grey */
+}
+
+ul {
+    list-style: none;
+}
+
+/* Standard Button Style - Refined */
+.cta-button, button[type="submit"] {
+    display: inline-block;
+    padding: 14px 40px;
+    background-color: var(--color-primary); /* White button background */
+    color: var(--color-secondary); /* Black button text */
+    border: 2px solid var(--color-primary);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.4s ease, color 0.4s ease, transform 0.2s;
+}
+
+.cta-button:hover, button[type="submit"]:hover {
+    /* Hover: Invert colors for a stylish flash */
+    background-color: var(--color-accent); /* Light gray hover background */
+    color: var(--color-secondary); /* Black text on hover */
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+
+/*
+====================================
+2. HEADER & NAVIGATION - WHITE STRIP
+====================================
+*/
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px; 
+    /* Header background is white, contrasting with the black body */
+    background-color: var(--color-primary); 
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* --- LOGO STYLING --- */
+.logo a {
+    font-family: var(--font-heading);
+    font-size: 4rem; 
+    font-weight: 700; 
+    letter-spacing: 15px; 
+    margin-left: -15px; 
+    /* Logo text must be BLACK to show on the WHITE header */
+    color: var(--color-secondary); 
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.logo a:hover {
+    color: var(--color-accent);
+}
+
+.main-nav ul {
+    display: flex;
+}
+
+.main-nav li {
+    margin: 0 20px; 
+}
+
+.main-nav a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: none; 
+    letter-spacing: 0;
+    padding: 5px 0;
+    position: relative;
+    /* Links must be BLACK to show on the WHITE header */
+    color: var(--color-secondary); 
+}
+
+/* Accent Underline effect */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    display: block;
+    margin-top: 5px;
+    /* Underline is light grey accent */
+    background: var(--color-accent); 
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.utility-nav a {
+    margin-left: 20px;
+    font-size: 1.2rem;
+    /* Icons must be BLACK to show on the WHITE header */
+    color: var(--color-secondary); 
+}
+
+
+/*
+====================================
+3. MAIN CONTENT LAYOUT
+====================================
+*/
+main {
+    width: 100%;
+    max-width: 1600px; 
+    margin: 0 auto;
+}
+
+section {
+    padding: 80px 60px; 
+    text-align: center;
+}
+
+
+/*
+====================================
+4. HERO SECTION
+====================================
+*/
+.hero-banner {
+    padding: 120px 60px;
+    /* Set your dark/night-time hero image here */
+    background: url('images/hero-image.jpg') center/cover no-repeat fixed; 
+    height: 85vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Text is already white by default */
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.7); /* Darker shadow for visibility */
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem; 
+    margin-bottom: 25px;
+    letter-spacing: 5px;
+    font-weight: 400; 
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+/* Special styling for the CTA button on the hero */
+.hero-banner .cta-button {
+    background-color: transparent;
+    border: 2px solid var(--color-primary); /* White border */
+    color: var(--color-primary); /* White text */
+}
+
+.hero-banner .cta-button:hover {
+    /* Hover is now a solid light grey */
+    background-color: var(--color-accent); 
+    border-color: var(--color-accent);
+    color: var(--color-secondary); /* Black text on light grey hover */
+}
+
+
+/*
+====================================
+5. FEATURED GENDER SPLIT
+====================================
+*/
+.gender-split {
+    padding: 100px 60px;
+    background-color: var(--color-secondary); /* Black background */
+}
+
+.gender-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px; 
+    margin-top: 50px;
+}
+
+.gender-card {
+    height: 600px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    text-align: left;
+    padding: 40px; 
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    overflow: hidden; 
+    border: 1px solid var(--color-border); /* Subtle border */
+}
+
+.gender-card:hover {
+    transform: scale(1.02); 
+    opacity: 0.9;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1); /* White shadow on dark background */
+}
+
+/* Placeholder background images - SET YOUR OWN */
+
+.gender-card a {
+    color: var(--color-primary);
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
+}
+
+.gender-card h3 {
+    font-size: 2.5rem; 
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.gender-card span {
+    font-size: 1.2rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    font-style: italic;
+}
+
+
+/*
+====================================
+6. BESTSELLERS - PRODUCT GALLERY
+====================================
+*/
+.bestsellers {
+    background-color: var(--color-secondary); /* Black background */
+    padding: 100px 60px;
+}
+
+.product-carousel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.product-card {
+    text-align: left;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.08); /* White shadow */
+    transform: translateY(-3px);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    filter: brightness(0.95);
+    transition: filter 0.3s;
+}
+
+.product-card img:hover {
+    filter: brightness(1.1); /* Brighten on hover for contrast */
+}
+
+.product-card h4 {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+    text-transform: none;
+}
+
+.product-card .price {
+    color: var(--color-accent); 
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.product-card .rating {
+    color: var(--color-accent); 
+    font-size: 0.9rem;
+}
+
+
+/*
+====================================
+7. EMAIL SIGN-UP
+====================================
+*/
+.email-signup {
+    padding: 100px 60px;
+    background-color: var(--color-secondary); /* Black background */
+    border-top: 1px solid var(--color-border);
+}
+
+.email-signup h2 {
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+.email-signup p {
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+}
+
+.email-signup form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    border: 1px solid var(--color-primary); /* White border around the whole form area */
+}
+
+.email-signup input[type="email"] {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: none; 
+    font-size: 1rem;
+    font-family: var(--font-body);
+    /* Input background is black, text is white */
+    background-color: var(--color-secondary); 
+    color: var(--color-primary); 
+    outline: none;
+}
+
+.email-signup button[type="submit"] {
+    flex-shrink: 0;
+    border: none;
+    border-left: 1px solid var(--color-primary);
+    /* Button background is white, text is black */
+    background-color: var(--color-primary); 
+    color: var(--color-secondary);
+}
+
+
+/*
+====================================
+8. FOOTER
+====================================
+*/
+.main-footer {
+    background-color: var(--color-primary); /* Footer is WHITE */
+    color: var(--color-secondary); /* Text is BLACK */
+    padding: 60px 60px 30px;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    text-align: left;
+}
+
+.footer-col {
+    flex-basis: 20%;
+}
+
+.footer-col h4 {
+    color: var(--color-secondary); /* Black headers */
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.footer-col a {
+    color: var(--color-text-light); /* Darker grey links */
+    font-weight: 300;
+}
+
+.footer-col a:hover {
+    color: var(--color-secondary); /* Black hover */
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    padding-top: 25px;
+    color: var(--color-text-light);
+}
+
+.social-links a {
+    color: var(--color-text-light);
+    margin: 0 15px;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+.social-links a:hover {
+    color: var(--color-secondary);
+}
+
+
+/*
+====================================
+9. MEDIA QUERIES (Mobile Responsiveness)
+====================================
+*/
+@media (max-width: 1024px) {
+    .product-carousel {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 60px 20px;
+    }
+    
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .logo a {
+        font-size: 2.5rem; 
+        letter-spacing: 8px;
+        margin-left: -8px;
+    }
+
+    .main-nav {
+        display: none; 
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .gender-grid {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+    
+    .gender-card {
+        height: 400px;
+    }
+
+    .gender-card h3 {
+        font-size: 1.8rem;
+    }
+    
+    .product-carousel {
+        grid-template-columns: 1fr; 
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        margin-bottom: 30px;
+    }
+
+    .email-signup form {
+        flex-direction: column;
+    }
+
+    .email-signup input[type="email"] {
+        margin-bottom: 15px;
+        text-align: center;
+        color: var(--color-primary);
+        background-color: var(--color-secondary);
+        border: 1px solid var(--color-primary);
+    }
+
+    .email-signup button[type="submit"] {
+        border-left: none;
+    }
+}
