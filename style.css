@@ -545,3 +545,65 @@ section {
         border-left: none;
     }
 }
+/*
+ * ----------------------------------------------------
+ * 2.6: Specific Styling for Category Pages (Active Links & Sidebar)
+ * ----------------------------------------------------
+ */
+
+/* 1. Highlight the active category link in the main navigation */
+.nav-links a.active {
+    font-weight: 700;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 3px;
+}
+
+/* 2. Refine the Sidebar Headers */
+.sidebar h3 {
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* 3. Style for Sub-Category links within the sidebar */
+.sidebar a {
+    padding: 3px 0;
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    transition: padding-left 0.2s, color 0.2s;
+}
+
+.sidebar a:hover {
+    color: var(--color-primary); /* Darken text on hover */
+    padding-left: 5px; /* Subtle visual feedback on hover */
+}
+
+/* 4. Style for the current active sub-category, if applicable */
+.sidebar a.current-category {
+    font-weight: 500;
+    color: var(--color-accent); /* Highlight the selected filter */
+}
+
+/* 5. Custom styling for the page description/sub-title */
+.page-header p {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+/* 6. Sorting Dropdown Styling */
+.sort-options {
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.sort-options select {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    cursor: pointer;
+}

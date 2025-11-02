@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR | Women's Collection | Refined Knitwear</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Avenir:wght@400;500;700&family=Helvetica+Neue:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+         * MR | Modern. Refined. Essential.
+         * Global Stylesheet - COMBINED VERSION
+         * NOTE: This CSS is optimized to work best when applied globally.
+         * ----------------------------------------------------
+         */
+
+        /* 1. Global Reset and Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Define your brand colors */
+            --color-primary: #1a1a1a;
+            --color-secondary: #555555;
+            --color-background: #ffffff;
+            --color-accent: #b89f78;
+            --color-border: #eeeeee;
+
+            /* Define your fonts */
+            --font-heading: 'Helvetica Neue', Arial, sans-serif;
+            --font-body: 'Avenir', 'Helvetica Neue', Arial, sans-serif;
+
+            /* Spacing */
+            --spacing-sm: 10px;
+            --spacing-md: 20px;
+            --spacing-lg: 40px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-primary);
+            background-color: var(--color-background);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        /* 2. Header & Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-links a {
+            margin-left: var(--spacing-md);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Highlight the active category link */
+        .nav-links a.active {
+            font-weight: 700;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 3px;
+        }
+
+        /* 3. Category Page Layout (Applies to women.html) */
+        .category-container {
+            display: flex;
+            max-width: 1200px;
+            margin: var(--spacing-lg) auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .sidebar {
+            width: 250px;
+            padding-right: var(--spacing-lg);
+            border-right: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .product-list-area {
+            flex-grow: 1;
+            padding-left: var(--spacing-lg);
+        }
+
+        .product-grid-category {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns for category pages */
+            gap: var(--spacing-md);
+        }
+
+        /* Category Header Styling */
+        .page-header {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .page-header h1 {
+            text-align: left;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: var(--color-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        
+        /* Sorting Dropdown Styling */
+        .sort-options {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        .sort-options select {
+            padding: 8px 10px;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-background);
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* 3.1. Sidebar Filter Styling */
+        .sidebar h3 {
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .sidebar h4 {
+            font-size: 1rem;
+            margin-top: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .sidebar a {
+            padding: 3px 0;
+            display: block;
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            transition: padding-left 0.2s, color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        .sidebar a.current-category {
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+
+        /* 4. Product Grid & Cards */
+        .product-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            vertical-align: middle;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .product-card h4 {
+            font-size: 1rem;
+            font-weight: 400;
+            margin: 0 0 5px 0;
+            min-height: 40px;
+        }
+
+        .product-card .price {
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 5. Footer (Reused from index.html) */
+        .footer {
+            background-color: var(--color-primary);
+            color: var(--color-border);
+            padding: var(--spacing-lg) 0;
+            margin-top: var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .footer h4 {
+            color: var(--color-background);
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--color-border);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--color-secondary);
+            padding-top: 20px;
+        }
+
+        /* 6. Responsiveness */
+        @media (max-width: 900px) {
+            .product-grid-category {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .category-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding-right: 0;
+                border-right: none;
+                padding-bottom: var(--spacing-md);
+                border-bottom: 1px solid var(--color-border);
+            }
+            .product-list-area {
+                padding-left: 0;
+                padding-top: var(--spacing-md);
+            }
+            .nav-links {
+                order: 3;
+                flex-basis: 100%;
+                text-align: center;
+                padding-top: var(--spacing-sm);
+                border-top: 1px solid var(--color-border);
+                margin-top: var(--spacing-sm);
+            }
+            .product-grid-category .product-card img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">MR</a>
+        <nav class="nav-links">
+            <a href="men.html">Men</a>
+            <a href="women.html" class="active">Women</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+            <a href="about.html">About MR</a>
+        </nav>
+        <div class="nav-icons">
+            <a href="search.html">🔍</a>
+            <a href="account.html">👤</a>
+            <a href="cart.html">🛒 (0)</a>
+        </div>
+    </header>
+
+    <main class="category-container">
+
+        <aside class="sidebar">
+            <h3>Filter & Shop</h3>
+            
+            <h4>Sub-Categories</h4>
+            <a href="women-dresses.html">Dresses (9)</a>
+            <a href="women-knitwear.html" class="current-category">Knitwear (15)</a>
+            <a href="women-skirts.html">Skirts (6)</a>
+            <a href="#">Trousers (4)</a>
+
+            <h4>Price Range</h4>
+            <p>$80 - $400</p>
+            
+            <h4>Size</h4>
+            <a href="#">XXS</a>
+            <a href="#">XS</a>
+            <a href="#">S</a>
+            <a href="#">M</a>
+            <a href="#">L</a>
+            
+        </aside>
+
+        <section class="product-list-area">
+            
+            <header class="page-header">
+                <h1>Women's Refined Knitwear</h1>
+                <p>Luxurious yarns and timeless silhouettes for essential layering. (34 Items)</p>
+                <div class="sort-options">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="product-grid-category">
+                
+                <a href="product-detail-3.html" class="product-card">
+                    <img src="product3.jpg" alt="Women's Alpaca Cardigan">
+                    <h4>Women's Alpaca Cardigan</h4>
+                    <p class="price">$220.00</p>
+                    <div class="rating">★★★★☆ (32)</div>
+                </a> 
+
+                <a href="product-detail-9.html" class="product-card">
+                    <img src="product9.jpg" alt="Minimalist Silk Slip Dress">
+                    <h4>Minimalist Silk Slip Dress</h4>
+                    <p class="price">$180.00</p>
+                    <div class="rating">★★★★★ (18)</div>
+                </a> 
+                
+                <a href="product-detail-10.html" class="product-card">
+                    <img src="product10.jpg" alt="Oversized Cashmere Turtleneck">
+                    <h4>Oversized Cashmere Turtleneck</h4>
+                    <p class="price">$295.00</p>
+                    <div class="rating">★★★★☆ (45)</div>
+                </a>
+
+                <a href="product-detail-11.html" class="product-card">
+                    <img src="product11.jpg" alt="High-Waisted Wool A-Line Skirt">
+                    <h4>High-Waisted Wool A-Line Skirt</h4>
+                    <p class="price">$135.00</p>
+                    <div class="rating">★★★★☆ (19)</div>
+                </a>
+
+                <a href="product-detail-12.html" class="product-card">
+                    <img src="product12.jpg" alt="Wide-Leg Linen Trousers">
+                    <h4>Wide-Leg Linen Trousers</h4>
+                    <p class="price">$160.00</p>
+                    <div class="rating">★★★★★ (28)</div>
+                </a>
+                
+                <a href="product-detail-13.html" class="product-card">
+                    <img src="product13.jpg" alt="The Essential Trench Coat">
+                    <h4>The Essential Trench Coat</h4>
+                    <p class="price">$390.00</p>
+                    <div class="rating">★★★★★ (61)</div>
+                </a>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Men's Shop</h4>
+                <a href="men-shirts.html">Shirts</a>
+                <a href="men-trousers.html">Trousers</a>
+                <a href="men-outerwear.html">Outerwear</a>
+            </div>
+            <div class="footer-col">
+                <h4>Women's Shop</h4>
+                <a href="women-dresses.html">Dresses</a>
+                <a href="women-knitwear.html">Knitwear</a>
+                <a href="women-skirts.html">Skirts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="faq.html">FAQ</a>
+                <a href="shipping.html">Shipping Policy</a>
+                <a href="returns.html">Returns & Exchanges</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 MR Clothing Co. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
